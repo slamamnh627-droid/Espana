@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>فيزا إسبانيا | النظام المركزي</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <!-- Tawk.to Script -->
+    <script type="text/javascript">
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+        (function () {
+            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = 'https://embed.tawk.to/69fef1d9381d8a1c3101b26f/1jo5u1fa7';
+            s1.charset = 'UTF-8';
+            s1.setAttribute('crossorigin', '*');
+            s0.parentNode.insertBefore(s1, s0);
+        })();
+    </script>
+</head>
+<body>
+    <div id="app">
+        <div id="authSection" class="auth-wrapper">
+            <div class="glass-card auth-card">
+                <div class="logo-area">
+                    <i class="fas fa-passport"></i>
+                    <h2>نظام التأشيرات الإسبانية</h2>
+                    <p>إقامة قانونية | تجديد تلقائي | لم شمل عائلي</p>
+                </div>
+                <div class="tabs">
+                    <button id="loginTab" class="tab active">تسجيل الدخول</button>
+                    <button id="registerTab" class="tab">إنشاء حساب</button>
+                </div>
+                <div id="loginForm" class="form-panel">
+                    <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" class="input-field">
+                    <input type="password" id="loginPassword" placeholder="كلمة المرور" class="input-field">
+                    <button id="doLoginBtn" class="btn-primary">دخول <i class="fas fa-arrow-left"></i></button>
+                </div>
+                <div id="registerForm" class="form-panel hidden">
+                    <input type="text" id="regName" placeholder="الاسم الكامل" class="input-field" required>
+                    <input type="email" id="regEmail" placeholder="البريد الإلكتروني" class="input-field" required>
+                    <input type="tel" id="regPhone" placeholder="رقم الهاتف (واتساب)" class="input-field" required>
+                    <input type="password" id="regPassword" placeholder="كلمة المرور" class="input-field" required>
+                    <button id="doRegisterBtn" class="btn-primary">تسجيل جديد <i class="fas fa-user-plus"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="mainApp" class="hidden">
+            <nav class="navbar glass-card">
+                <div class="logo">
+                    <i class="fas fa-flag-checkered"></i>
+                    <span>Visa España</span>
+                </div>
+                <div class="user-info">
+                    <span id="userNameDisplay"></span>
+                    <button id="logoutMain" class="logout-btn"><i class="fas fa-sign-out-alt"></i> خروج</button>
+                </div>
+            </nav>
+            <div id="adminPanelBtn" class="admin-btn-wrapper hidden">
+                <button id="openAdminPanel" class="admin-trigger"><i class="fas fa-user-shield"></i> لوحة المشرف</button>
+            </div>
+            <div class="main-layout">
+                <aside class="sidebar glass-card">
+                    <ul class="menu-list">
+                        <li data-view="dashboard" class="menu-item active"><i class="fas fa-calendar-check"></i> حجوزاتي وطلباتي</li>
+                        <li data-view="newBooking" class="menu-item"><i class="fas fa-plus-circle"></i> تقديم معاملة جديدة</li>
+                        <li id="supportBtn" class="menu-item support-item"><i class="fab fa-rocketchat"></i> الدعم المباشر</li>
+                    </ul>
+                </aside>
+                <main class="content-area glass-card" id="dynamicContent">جاري التحميل...</main>
+            </div>
+        </div>
+    </div>
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
